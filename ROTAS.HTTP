@@ -1,0 +1,10 @@
+GET http://localhost:3955/
+
+###
+POST http://localhost:3955/create-task
+Content-Type: application/json
+
+{
+    "description": "Não entre em carros de estranhos. Indireta pro Leonardo",
+    "status": 0
+}
