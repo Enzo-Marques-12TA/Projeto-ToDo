@@ -5,6 +5,6 @@ POST http://localhost:3955/create-task
 Content-Type: application/json
 
 {
-    "description": "Não entre em carros de estranhos. Indireta pro Leonardo",
+    "description": "32A TI is the best",
     "status": 0
 }

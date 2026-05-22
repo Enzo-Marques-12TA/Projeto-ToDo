@@ -37,6 +37,6 @@ app.listen(3955, () => {
 const sql = mysql2.createPool({
     host: "benserverplex.ddns.net",
     database: "todo_03ta",
-    user: "alunos",
-    password: "senhaAlunos"
+    user: "aluno_projetos",
+    password: "aluno@projeto"
 })
