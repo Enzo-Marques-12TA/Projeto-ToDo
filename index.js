@@ -1,4 +1,4 @@
-import express from "express";
+import express, { response } from "express";
 import mysql2 from "mysql2"
 
 const app = express()
@@ -23,12 +23,32 @@ app.post("/create-task", (request, response) => {
             console.log(error)
             return
         }
+        
 
         response.status(201).json({
             message: "Tarefa criada com sucesso!"
         })
     })
 })
+
+app.delete("/delete-task/:id", (request, response) => {
+    const { id } = request.params
+
+    const deleteCommand = "DELETE FROM ToDo_EnzoMarques WHERE id=?"
+
+    sql.query(deleteCommand, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({
+            message: "Tarefa apagada com sucesso!"
+        })
+    })
+})
+
+
 
 app.listen(3955, () => {
     console.log("Servidor rodando na ports 3955")
