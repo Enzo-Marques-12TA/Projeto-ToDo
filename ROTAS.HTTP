@@ -1,12 +1,19 @@
-GET http://localhost:3955/
+GET http://localhost:3955/all-task
+
+###
+GET http://localhost:3955/active-tasks
+
+###
+GET http://localhost:3955/completed-tasks
+
 
 ###
 POST http://localhost:3955/create-task
 Content-Type: application/json
 
 {
-    "description": "32A TI is the best",
-    "status": 0
+    "description": "Outra tarefa que é pra ser completa",
+    "status": 1
 }
 
 ###

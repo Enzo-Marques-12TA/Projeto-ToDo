@@ -7,11 +7,45 @@ const app = express()
 
 app.use(express.json())
 
-app.get("/", (request, response) => {
-    response.json({
-        message: "Servidor do projeto ToDo"
+app.get("/all-tasks", (request, response) => {
+    const selectCommand = "SELECT * FROM ToDo_EnzoMarques"
+
+    sql.query(selectCommand, (error, data) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json(data)
     })
 })
+
+app.get("/active-tasks", (request, response) => {
+    const selectCommand = "SELECT * FROM ToDo_EnzoMarques WHERE status = 0"
+
+    sql.query(selectCommand, (error, data) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json(data)
+    })
+})
+
+app.get("/completed-tasks", (request, response) => {
+    const selectCommand = "SELECT * FROM ToDo_EnzoMarques WHERE status = 1"
+
+    sql.query(selectCommand, (error, data) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json(data)
+    })
+})
+
 
 app.post("/create-task", (request, response) => {
     const { description, status } = request.body
